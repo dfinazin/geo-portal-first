@@ -1,0 +1,13 @@
+# Node.js
+node_modules
+
+# Vite
+.vite/
+
+# Environment
+.env
+.env.local
+
+# Editors
+.idea/
+.vscode/

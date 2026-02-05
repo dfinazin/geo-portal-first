@@ -1,0 +1,66 @@
+1. Базовые настройки проекта
+1.1. Создание репозитория на github.com
+1.2. Создать папку проекта и перейти в нее (открыть папку)
+1.3. "git init" - в консоли в локальной папке проекта инициируем git, "git remote add {краткое название-необязательно} https://github.com/{пользователь}/{репозиторий}" - добавляем удаленный репозиторий
+1.4. "git branch -M main" Создаем ветку main и переходим на нее
+1.5. Создаем файл README.md с кратким описанием проекта и коммитим в ветку main с описанием "init"
+1.6. Создаем файл .editorconfig:
+    root = true
+    # Unix-style newlines with a newline ending every file
+    [*]
+    end_of_line = lf
+    insert_final_newline = true
+    trim_trailing_whitespace = the
+    charset = utf-8
+    indent_style = space
+    indent_size = 4
+    max_line_length = 86
+1.7. Создаем общий(базовый) файл .gitignore :
+    # Node.js
+    node_modules
+    # Vite
+    .vite/
+    # Environment
+    .env
+    .env.local
+    # Editors
+    .idea/
+    .vscode/
+1.8. Создаем общий для проекта package.json "npm init -y" при необходимости корректируем (например добавляем автора и ключевые слова)
+1.9. Устанавливаем linter pretter и TS (dev-зависимости для всего проекта) "npm install --save-dev eslint prettier eslint-config-prettier eslint-plugin-prettier typescript @typescript-eslint/parser @typescript-eslint/eslint-plugin"
+1.10. Создание общего .eslintrc.json:
+    {
+    "root": true,
+    "env": {
+        "browser": true,
+        "node": true,
+        "es2022": true
+    },
+    "parser": "@typescript-eslint/parser",
+    "plugins": ["@typescript-eslint", "prettier"],
+    "extends": [
+        "eslint:recommended",
+        "plugin:@typescript-eslint/recommended",
+        "prettier"
+    ],
+    "rules": {
+        "prettier/prettier": "error",
+        "@typescript-eslint/no-explicit-any": "warn",
+        "@typescript-eslint/no-non-null-assertion": "off"
+    }}
+1.11. Создание общего .prettierrc.json:
+    {
+    "printWidth": 86,
+    "tabWidth": 4,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": true,
+    "trailingComma": "all"
+    }
+1.12 Добавить скрипты в package.json:
+    "scripts": {
+        "lint": "eslint . --ext .ts,.tsx",
+        "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+        "lint:fix": "eslint . --ext .ts,.tsx --fix"
+    }
+1.13 Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла)

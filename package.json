@@ -1,0 +1,40 @@
+{
+    "name": "geo-portal-first",
+    "version": "1.0.0",
+    "description": "ResultSchool FrontendMiddle geo-portal дипломная работа full-stack приложение",
+    "main": "index.js",
+    "scripts": {
+        "lint": "eslint . --ext .ts,.tsx",
+        "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+        "lint:fix": "eslint . --ext .ts,.tsx --fix",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dfinazin/geo-portal-first.git"
+    },
+    "keywords": [
+        "node",
+        "express",
+        "mongodb",
+        "react",
+        "vite",
+        "TypeScript",
+        "OpenLayers"
+    ],
+    "author": "Dmitry Finazhin <dfinazhin@gmail.com>",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/dfinazin/geo-portal-first/issues"
+    },
+    "homepage": "https://github.com/dfinazin/geo-portal-first#readme",
+    "devDependencies": {
+        "@typescript-eslint/eslint-plugin": "^8.54.0",
+        "@typescript-eslint/parser": "^8.54.0",
+        "eslint": "^9.39.2",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-prettier": "^5.5.5",
+        "prettier": "^3.8.1",
+        "typescript": "^5.9.3"
+    }
+}
