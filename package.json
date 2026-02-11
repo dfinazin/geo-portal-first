@@ -7,7 +7,9 @@
         "lint": "eslint . --ext .ts,.tsx",
         "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
         "lint:fix": "eslint . --ext .ts,.tsx --fix",
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "cd ./geo-portal-frontend && npm run dev",
+        "build": "cd ./geo-portal-frontend && npm run build"
     },
     "repository": {
         "type": "git",
