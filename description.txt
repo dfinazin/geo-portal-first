@@ -73,4 +73,37 @@
 2.6. Подключаем иконочный шрифт (MUI), с иконками svg (MUI) не получилось создать живой компонент с изменяемыми свойствами
 2.7. Сделал тестовый компонент иконки, сделал константу с цветами проекта styled-icons.tsx
 2.8. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла)
-
+3. Инициализация Бэкэнд части приложения
+3.1. Создаем package.json в папке бэкэнда "npm init -y" при необходимости корректируем (например: добавляем автора и ключевые слова)
+3.2. Устанавливаем базовые зависимости express, mongoose, dotenv "npm i express mongoose dotenv"
+3.3. Устанавливаем зависимости для разработки nodemon, typescript, rimraf "npm i -D nodemon typescript @types/express @types/node rimraf ts-node"
+3.4. Настройки package.json: 
+    "type": "module", 
+    "scripts": {
+        "dev": "nodemon ./src/index.ts",
+        "build": "rimraf ./dist && npx tsc",
+        "start": "npm run build && node dist/index.js"
+    }
+3.5. Инициализация проекта typescript "tsc --init"
+3.6. Настройки tsconfig.json:
+    "compilerOptions": {
+        "target": "ES2023", // взял по примеру tsconfig.node.json vite во фронте (до es2020 не поддерживаются bigInt)
+        "lib": "ES2023", // взял по примеру tsconfig.node.json vite во фронте (["ES6"]сомнительно, выпала ошибка на console.log)
+        "module": "nodenext", 
+        "rootDir": "./src", 
+        "resolveJsonModule": true, // Рекомендации от Result-university
+        "allowJs": true, // Рекомендации от Result-university
+        "checkJs": true, // Рекомендации от Result-university
+        "sourceMap": true, 
+        "outDir": "./dist", 
+        "removeComments": true, // Рекомендации от Result-university
+        "strict": true, 
+        "noImplicitAny": true, // Рекомендации от Result-university
+    }, 
+    "include": ["./src/**/*"], // Рекомендации от Result-university
+    "exclude": ["node_modules"], // Рекомендации от Result-university
+    "lib": ["esnext"], // Рекомендации от Result-university
+    "ts-node": {"esm": true}(Без ts-node nodemon не работает с *.ts) // Рекомендации от Result-university
+3.7. Настройки nodemon.json: "watch": ["src"], "ext": ".ts,.js", "ignore": [], "exec": "npx ts-node ./src/index.ts"
+3.8. Добавить в общий package.json скрипты для запуска бэкэнда из корневой папки
+3.9. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла)
