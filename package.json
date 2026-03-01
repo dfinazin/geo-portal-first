@@ -11,7 +11,8 @@
         "front:dev": "cd ./geo-portal-frontend && npm run dev",
         "front:build": "cd ./geo-portal-frontend && npm run build",
         "back:dev": "cd ./geo-portal-backend && npm run dev",
-        "back:build": "cd ./geo-portal-backend && npm run build"
+        "back:build": "cd ./geo-portal-backend && npm run build",
+        "back:start": "cd ./geo-portal-backend && npm run start"
     },
     "repository": {
         "type": "git",
