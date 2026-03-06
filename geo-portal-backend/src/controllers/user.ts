@@ -1,17 +1,11 @@
+import InstanceType from 'mongoose';
 import { User } from '../models/user';
 
 // register
 
-export const addUser = async () => {
-    console.log('add User');
-    try {
-        await User.create({ login: 'admin', password: 'testadmin' });
-        console.log('User saved in db');
-    } catch (error) {
-        if (error instanceof Error) {
-            console.log('Validation error:', error.message);
-        }
-    }
+export const addUser = async (login: string, password: string) => {
+    const user = await User.create({ login, password });
+    return user;
 };
 
 // login

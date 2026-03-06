@@ -12,6 +12,8 @@
     "author": "Dmitry Finazhin <dfinazhin@gmail.com>",
     "license": "ISC",
     "dependencies": {
+        "@types/bcrypt": "^6.0.0",
+        "bcrypt": "^6.0.0",
         "dotenv": "^17.3.1",
         "express": "^5.2.1",
         "mongoose": "^9.2.1"
