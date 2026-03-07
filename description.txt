@@ -124,5 +124,14 @@
         },
     },
 5.4. Добавляем мидлваре app.use(express.json()) для парсинга json приходящего от фронтэнда
-5.5. Добавляем эндпойнт для регистрации app.post('/api/register', async (req, res) => {...addUser(...); res.send(...)...})
+5.5. Добавляем эндпойнт для регистрации "app.post('/api/register', async (req, res) => {...addUser(...); res.send(...)...})"
 5.6. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+6.0. Login logout (backend).
+6.1. Добавляем болванку контроллера Login "export const login = async (login: string, password: string) => {return;}"
+6.2. Добавляем эндпойнт для входа с куки "res.cookie('token', token, { httpOnly: true }).send({...})"
+6.3. Добавляем в контрроллер Login поиск пользователя и проверку пароля через хэш "const user = await User.findOne({ login });", "const isPasswordMatch = await bcrypt.compare(password, user.password);"
+6.4. Устанавливаем JWT "npm i jsonwebtoken" и "npm i --save-dev @types/jsonwebtoken"
+6.5. Добавляем token "jwt.sign(data, sign, { expiresIn: '10m' })"
+6.6. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+
+

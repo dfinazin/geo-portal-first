@@ -1,11 +1,9 @@
 import express from 'express';
-import dotenv from 'dotenv';
 import mongoose from 'mongoose';
-import { addUser, getUsers } from './controllers/user';
+import { config } from './config';
+import { addUser, getUsers, login } from './controllers/user';
 import { addLayer, getLayers } from './controllers/layer';
 import { mapUser } from './helpers/map-user';
-
-dotenv.config({ path: './src/.env' });
 
 const app = express();
 app.use(express.json());
@@ -25,6 +23,29 @@ app.post('/api/register', async (req, res) => {
     }
 });
 
+app.post('/api/login', async (req, res) => {
+    try {
+        const { user, token } = await login(req.body.login, req.body.password);
+        res.cookie('token', token, { httpOnly: true }).send({
+            error: null,
+            user: mapUser(user),
+        });
+    } catch (error) {
+        if (error instanceof Error) {
+            res.send({
+                error: error.message || 'Неизвестная ошибка при регистрации',
+            });
+        } else {
+            res.send({ error: 'Неизвестная ошибка при регистрации' });
+        }
+    }
+});
+
+app.post('/api/logout', (req, res) => {
+    res.cookie('token', '', { httpOnly: true }).send({});
+    console.log('logout');
+});
+
 app.get('/api/layers', async (req, res) => {
     const layers = await getLayers();
     res.send({ layers });
@@ -33,8 +54,8 @@ app.post('/api/layers', async (req, res) => {
     const newLayer = await addLayer(req.body);
 });
 
-const backDBUrl = process.env.GEO_PORTAL_DB_LOCAL;
-const backPort = process.env.BACKEND_PORT || '3000';
+const backDBUrl = config.db.host;
+const backPort = config.backend.port;
 
 if (!backDBUrl) {
     throw new Error('База данных не задана');
