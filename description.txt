@@ -133,5 +133,9 @@
 6.4. Устанавливаем JWT "npm i jsonwebtoken" и "npm i --save-dev @types/jsonwebtoken"
 6.5. Добавляем token "jwt.sign(data, sign, { expiresIn: '10m' })"
 6.6. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
-
+7.0. Аутентификация проверка ролей (backend)
+7.1. Добавляем функцию verifyToken в хелпер token.ts (переименованный generate-token.ts) "jwt.verify(token, sign)"
+7.2. Добавляем Мидлвару Аутентификации auth.ts если "verifyToken(req.cookies.token)" и "await User.findOne({ _id: tokenData.id })" то "req.user = user; next();"
+7.3. Добавляем Мидлвару проверки роли has-role.ts "if (!roles.includes(roleId)){res.send({error:'Доступ запрещен'});return;}"
+7.4. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
 

@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+import mongoose, { InferSchemaType } from 'mongoose';
 import { Role } from '../constants/roles';
 import bcrypt from 'bcrypt';
 
@@ -45,5 +45,5 @@ userSchema.pre('save', async function () {
     const hashedPassword = await bcrypt.hash(this.password, 10);
     this.password = hashedPassword;
 });
-
+export type UserDocument = InferSchemaType<typeof userSchema>;
 export const User = mongoose.model('User', userSchema);

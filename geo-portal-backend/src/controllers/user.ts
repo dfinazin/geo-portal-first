@@ -1,4 +1,4 @@
-import { generateToken } from '../helpers/generate-token';
+import { generateToken } from '../helpers/token';
 import { User } from '../models/user';
 import bcrypt from 'bcrypt';
 
