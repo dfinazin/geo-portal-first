@@ -1,12 +1,14 @@
+import { Role } from '../constants/roles';
 import { generateToken } from '../helpers/token';
-import { User } from '../models/user';
+import { User, UserDocument } from '../models/user';
 import bcrypt from 'bcrypt';
 
 // register
 
 export const addUser = async (login: string, password: string) => {
     const user = await User.create({ login, password });
-    return user;
+    const token = generateToken({ id: user.id });
+    return { user, token };
 };
 
 // login
@@ -16,27 +18,46 @@ export const login = async (login: string, password: string) => {
     if (!user) {
         throw new Error('Пользователь не найден');
     }
-
     const isPasswordMatch = await bcrypt.compare(password, user.password);
-
     if (!isPasswordMatch) {
         throw new Error('Неверный пароль');
     }
-
     const token = generateToken({ id: user.id });
-
     return { user, token };
 };
 
-// logout
+// logout - реализован без контроллера в эндпойнте
 
 // delete
 
+export const deleteUser = (id: string) => {
+    return User.deleteOne({ _id: id });
+};
+
 // update
+
+export const updateUser = (id: string, userData: Partial<UserDocument>) => {
+    return User.findByIdAndUpdate(id, userData, { returnDocument: 'after' });
+};
 
 // get all users
 
 export const getUsers = async () => {
     const users = await User.find();
-    console.log(users);
+    return users;
+};
+
+// get all roles
+
+export const getRoles = () => {
+    return [
+        {
+            id: Role.ADMIN,
+            name: 'Admin',
+        },
+        {
+            id: Role.USER,
+            name: 'User',
+        },
+    ];
 };

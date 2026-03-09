@@ -45,5 +45,5 @@ userSchema.pre('save', async function () {
     const hashedPassword = await bcrypt.hash(this.password, 10);
     this.password = hashedPassword;
 });
-export type UserDocument = InferSchemaType<typeof userSchema>;
+export type UserDocument = InferSchemaType<typeof userSchema> & { id: string };
 export const User = mongoose.model('User', userSchema);

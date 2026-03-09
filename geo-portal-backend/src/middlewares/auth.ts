@@ -7,16 +7,27 @@ export interface AuthRequest extends Request {
 }
 
 export const auth = async (req: AuthRequest, res: Response, next: NextFunction) => {
-    const tokenData = verifyToken(req.cookies.token);
-    if (!tokenData) {
-        res.send({ error: 'Аутентификация не пройдена' });
+    try {
+        const tokenData = verifyToken(req.cookies.token);
+        if (!tokenData) {
+            res.send({ error: 'Аутентификация не пройдена' });
+            return;
+        }
+        const user = await User.findOne({ _id: tokenData.id });
+        if (!user) {
+            res.send({ error: 'Аутентифицируемый пользователь не найден' });
+            return;
+        }
+        req.user = user;
+        next();
+    } catch (error) {
+        if (error instanceof Error) {
+            res.send({
+                error: error.message || 'Неизвестная ошибка Аутентификации',
+            });
+        } else {
+            res.send({ error: 'Неизвестная ошибка Аутентификации' });
+        }
         return;
     }
-    const user = await User.findOne({ _id: tokenData.id });
-    if (!user) {
-        res.send({ error: 'Аутентифицируемый пользователь не найден' });
-        return;
-    }
-    req.user = user;
-    next();
 };

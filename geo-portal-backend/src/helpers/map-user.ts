@@ -1,5 +1,5 @@
 import InstanceType from 'mongoose';
-import { User } from '../models/user';
+import { User, UserDocument } from '../models/user';
 
 interface IMapUser {
     id: string;
@@ -9,7 +9,7 @@ interface IMapUser {
     updatedAt: Date;
 }
 
-export const mapUser = (user: InstanceType<typeof User>): IMapUser => {
+export const mapUser = (user: UserDocument): IMapUser => {
     return {
         id: user.id,
         login: user.login,

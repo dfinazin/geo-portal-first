@@ -136,6 +136,17 @@
 7.0. Аутентификация проверка ролей (backend)
 7.1. Добавляем функцию verifyToken в хелпер token.ts (переименованный generate-token.ts) "jwt.verify(token, sign)"
 7.2. Добавляем Мидлвару Аутентификации auth.ts если "verifyToken(req.cookies.token)" и "await User.findOne({ _id: tokenData.id })" то "req.user = user; next();"
-7.3. Добавляем Мидлвару проверки роли has-role.ts "if (!roles.includes(roleId)){res.send({error:'Доступ запрещен'});return;}"
-7.4. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
-
+7.3. Для чтения cookies устанавливаем cookie-parser "npm i cookie-parser" и "npm i -D @types/cookie-parser" и добавляем Мидлвару "app.use(cookieParser())" в backend
+7.4. Добавляем Мидлвару проверки роли has-role.ts "if (!roles.includes(roleId)){res.send({error:'Доступ запрещен'});return;}"
+7.5. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+8.0. Контроллеры User
+8.1. Добавляем в контроллер addUser() token как в login() чтоб после успешной регистрации пользователь автоматом логинился без заполнения страницы входа.
+8.2. Добавляем в эндпойнт '/register' получение token и передачу "rec.cookie(...)"
+8.3. Добавляем контроллер getRoles - преобразуем объект Roles из констант в массив с идентификатором и наименованием ролей.
+8.4. Добавляем контроллер deleteUser(id)
+8.5. Добавляем контроллер updateUser(id, userData)
+8.6. Подключаем Добавляем Мидлвару Аутентификации в файл эндпойнтов app.use(auth) до нее эндпойнты доступны всем, после нее только авторизованным пользователям
+8.7. Добавляем эндпойнт "app.get('/api/users', hasRole([Role.ADMIN]), (req...) => {...})" мидлвара hasRole лразрешает доступ только указанной роли
+8.8. Добавляем эндпойнт "app.patch('/api/users/:id', hasRole([Role.ADMIN]), async (req, res) => {...await updateUser(req.params.id, { role_id: req.body.roleId })...})"
+8.9. Добавляем эндпойнт "app.delete('/api/users/:id', hasRole([Role.ADMIN]), async (req, res) => {... await deleteUser(req.params.id) ...})"
+8.10. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
