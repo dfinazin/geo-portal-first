@@ -44,6 +44,10 @@ const layerSchema = new mongoose.Schema(
     { timestamps: true },
 );
 
-export type LayerSchemaType = InferSchemaType<typeof layerSchema>;
+export type LayerSchemaType = Omit<
+    InferSchemaType<typeof layerSchema>,
+    keyof mongoose.DefaultTimestampProps
+> &
+    Partial<mongoose.DefaultTimestampProps>;
 
 export const Layer = mongoose.model('Layer', layerSchema);

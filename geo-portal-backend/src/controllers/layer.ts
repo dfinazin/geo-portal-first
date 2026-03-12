@@ -3,26 +3,58 @@ import { Layer, LayerSchemaType } from '../models/layer';
 // add layer
 
 export const addLayer = async (layerData: LayerSchemaType) => {
-    try {
-        await Layer.create(layerData);
-        console.log('layers saved in db');
-        return { layer: layerData, error: null };
-    } catch (error) {
-        if (error instanceof Error) {
-            console.log('Validation error:', error.message);
-            return { layer: null, error: error.message };
-        }
-    }
+    return Layer.create(layerData);
 };
 
-// update layer
+// edit layer
+
+export const editLayer = async (id: string, layerData: LayerSchemaType) => {
+    const newLayer = Layer.findByIdAndUpdate(id, layerData, {
+        returnDocument: 'after',
+    });
+    return newLayer;
+};
 
 // delete layer
 
+export const deleteLayer = async (id: string) => {
+    return Layer.deleteOne({ _id: id });
+};
+
+// get layer
+
+export const getLayer = async (id: string) => {
+    return Layer.findById(id);
+};
+
 // get all layers
 
-export const getLayers = async () => {
-    const layers = await Layer.find();
-    console.log(layers);
-    return layers;
+export const getLayers = async (
+    search: string | undefined = '',
+    limit: number = 0,
+    page: number = 1,
+) => {
+    const [layers, count] = await Promise.all([
+        Layer.find({
+            $or: [
+                { title: { $regex: search, $options: 'i' } },
+                { url: { $regex: search, $options: 'i' } },
+                { description: { $regex: search, $options: 'i' } },
+            ],
+        })
+            .limit(limit)
+            .skip((page - 1) * limit)
+            .sort({ createdAt: -1 }),
+        Layer.countDocuments({
+            $or: [
+                { title: { $regex: search, $options: 'i' } },
+                { url: { $regex: search, $options: 'i' } },
+                { description: { $regex: search, $options: 'i' } },
+            ],
+        }),
+    ]);
+    return {
+        layers: layers,
+        lastPage: Math.ceil(count / (limit || 1)),
+    };
 };

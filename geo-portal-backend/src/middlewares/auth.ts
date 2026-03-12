@@ -1,9 +1,9 @@
 import { Request, Response, NextFunction } from 'express';
 import { verifyToken } from '../helpers/token';
-import { User, UserDocument } from '../models/user';
+import { User, UserSchemaType } from '../models/user';
 
 export interface AuthRequest extends Request {
-    user?: UserDocument;
+    user?: UserSchemaType;
 }
 
 export const auth = async (req: AuthRequest, res: Response, next: NextFunction) => {

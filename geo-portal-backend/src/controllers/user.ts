@@ -1,6 +1,6 @@
 import { Role } from '../constants/roles';
 import { generateToken } from '../helpers/token';
-import { User, UserDocument } from '../models/user';
+import { User, UserSchemaType } from '../models/user';
 import bcrypt from 'bcrypt';
 
 // register
@@ -34,9 +34,9 @@ export const deleteUser = (id: string) => {
     return User.deleteOne({ _id: id });
 };
 
-// update
+// edit
 
-export const updateUser = (id: string, userData: Partial<UserDocument>) => {
+export const editUser = (id: string, userData: Partial<UserSchemaType>) => {
     return User.findByIdAndUpdate(id, userData, { returnDocument: 'after' });
 };
 

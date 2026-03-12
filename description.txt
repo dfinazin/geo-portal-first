@@ -150,3 +150,31 @@
 8.8. Добавляем эндпойнт "app.patch('/api/users/:id', hasRole([Role.ADMIN]), async (req, res) => {...await updateUser(req.params.id, { role_id: req.body.roleId })...})"
 8.9. Добавляем эндпойнт "app.delete('/api/users/:id', hasRole([Role.ADMIN]), async (req, res) => {... await deleteUser(req.params.id) ...})"
 8.10. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+9.0. Контроллеры Layer
+9.1. Добавляем контроллеры addLayer "Layer.create(layerData)", editLayer "Layer.findByIdAndUpdate(id, layerData, {returnDocument: 'after'})", deleteLayer "Layer.deleteOne({_id: id})", getLayer "Layer.findById(id)"
+9.2. Добавляем контроллер getLayers с поиском по нескольким полям и пагинацией 
+    const [layers, count] = await Promise.all([
+        Layer.find({
+            $or: [
+                { title: { $regex: search, $options: 'i' } },
+                { url: { $regex: search, $options: 'i' } },
+                { description: { $regex: search, $options: 'i' } },
+            ],
+        })
+            .limit(limit)
+            .skip((page - 1) * limit)
+            .sort({ createdAt: -1 }),
+        Layer.countDocuments({
+            $or: [
+                { title: { $regex: search, $options: 'i' } },
+                { url: { $regex: search, $options: 'i' } },
+                { description: { $regex: search, $options: 'i' } },
+            ],
+        }),
+    ]);
+9.3. Добавляем эндпойнт "app.get('/api/layers', async (req, res) => {...await getLayers(req.query.search,Number(req.query.limit),Number(req.query.page),)...})" пока попробуем без mapLayer()
+9.4. Добавляем эндпойнт "app.get('/api/layers/:id', async (req, res) => {...await getLayer(req.params.id)...})"
+9.5. Добавляем эндпойнт "app.post('/api/layers', hasRole([Role.ADMIN]), async (req, res) => {...await addLayer(req.body)...})"
+9.6. Добавляем эндпойнт "app.patch('/api/layers/:id', hasRole([Role.ADMIN]), async (req, res) => {...await editLayer(req.params.id, req.body)...})"
+9.7. Добавляем эндпойнт "app.delete('/api/layers/:id', hasRole([Role.ADMIN]), async (req, res) => {...await deleteLayer(req.params.id)...})"
+9.8. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
