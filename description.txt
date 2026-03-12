@@ -178,3 +178,17 @@
 9.6. Добавляем эндпойнт "app.patch('/api/layers/:id', hasRole([Role.ADMIN]), async (req, res) => {...await editLayer(req.params.id, req.body)...})"
 9.7. Добавляем эндпойнт "app.delete('/api/layers/:id', hasRole([Role.ADMIN]), async (req, res) => {...await deleteLayer(req.params.id)...})"
 9.8. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+10.0 Вынос эндпойнтов в routes в отдельные файлы
+10.1. Выносим эндпойнты в отдельные файлы в папке "./routes/" по принципу:
+    auth — все, что связано с входом и регистрацией;
+    layer — все, что связано со слоями;
+    user — все, что связано с пользователями
+10.2 Добавляем router "export const router = express.Router({ mergeParams: true });" в каждом файле (в том числе в файле сборки роутов)
+10.3 Заменяем app. на router и добавляем где надо Мидлвару auth "router.get('/', auth, hasRole([Role.ADMIN])...)"
+10.4. "Адреса" эндпойнтов корректируем по принципу (было "/api/layers/:id"):
+    "/api" - указываем в файле приложения (./index.ts)
+    "/layers", "/users" - Указываем в файле сборки роутов (./routes/index.ts)
+    "/:id", "/roles" - Указываем в файлах роутов (./routes/auth.ts и т.п.)
+10.5. В файле сборки роутов импортируем роуты из одельных файлов "import { router as auth } from './auth';" и собираем в один роут "router.use('/', auth)..."
+10.6. В файле приложения импортируем файл сборки роутов "import { router } from './routes';" и добавляем юс "app.use('/api', router);"
+10.7. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
