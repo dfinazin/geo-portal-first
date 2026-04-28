@@ -111,7 +111,7 @@
 4.4. Поскольку в текущей логике приложения создание новых ролей или типов слоев не приведет к изменению поведения приложения без изменения кода, а только может привести к ошибке и завершению работы: Role вынесена в constants, а LayerType включен списком в модель Layer.
 4.5. Для проверки корректности работы сделаны контроллеры addLayer(), getLayers(), addUser(), getUsers() и ручки get и post на ('/api/layers').
 4.6. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла)
-5.0. Регистрация (backend).
+5. Регистрация (backend).
 5.1. Устанавливаем bcrypt "npm i bcrypt @types/bcrypt" в backend
 5.2. Добавляем кеширование пароля в модель User перед сохранением "userSchema.pre('save', async function () {...})"
 5.3. На время разработки в vite.config.ts frontend добавляем прокси для обхода ошибки CORS:
@@ -126,20 +126,20 @@
 5.4. Добавляем мидлваре app.use(express.json()) для парсинга json приходящего от фронтэнда
 5.5. Добавляем эндпойнт для регистрации "app.post('/api/register', async (req, res) => {...addUser(...); res.send(...)...})"
 5.6. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
-6.0. Login logout (backend).
+6. Login logout (backend).
 6.1. Добавляем болванку контроллера Login "export const login = async (login: string, password: string) => {return;}"
 6.2. Добавляем эндпойнт для входа с куки "res.cookie('token', token, { httpOnly: true }).send({...})"
 6.3. Добавляем в контрроллер Login поиск пользователя и проверку пароля через хэш "const user = await User.findOne({ login });", "const isPasswordMatch = await bcrypt.compare(password, user.password);"
 6.4. Устанавливаем JWT "npm i jsonwebtoken" и "npm i --save-dev @types/jsonwebtoken"
 6.5. Добавляем token "jwt.sign(data, sign, { expiresIn: '10m' })"
 6.6. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
-7.0. Аутентификация проверка ролей (backend)
+7. Аутентификация проверка ролей (backend)
 7.1. Добавляем функцию verifyToken в хелпер token.ts (переименованный generate-token.ts) "jwt.verify(token, sign)"
 7.2. Добавляем Мидлвару Аутентификации auth.ts если "verifyToken(req.cookies.token)" и "await User.findOne({ _id: tokenData.id })" то "req.user = user; next();"
 7.3. Для чтения cookies устанавливаем cookie-parser "npm i cookie-parser" и "npm i -D @types/cookie-parser" и добавляем Мидлвару "app.use(cookieParser())" в backend
 7.4. Добавляем Мидлвару проверки роли has-role.ts "if (!roles.includes(roleId)){res.send({error:'Доступ запрещен'});return;}"
 7.5. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
-8.0. Контроллеры User
+8. Контроллеры User
 8.1. Добавляем в контроллер addUser() token как в login() чтоб после успешной регистрации пользователь автоматом логинился без заполнения страницы входа.
 8.2. Добавляем в эндпойнт '/register' получение token и передачу "rec.cookie(...)"
 8.3. Добавляем контроллер getRoles - преобразуем объект Roles из констант в массив с идентификатором и наименованием ролей.
@@ -150,7 +150,7 @@
 8.8. Добавляем эндпойнт "app.patch('/api/users/:id', hasRole([Role.ADMIN]), async (req, res) => {...await updateUser(req.params.id, { role_id: req.body.roleId })...})"
 8.9. Добавляем эндпойнт "app.delete('/api/users/:id', hasRole([Role.ADMIN]), async (req, res) => {... await deleteUser(req.params.id) ...})"
 8.10. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
-9.0. Контроллеры Layer
+9. Контроллеры Layer
 9.1. Добавляем контроллеры addLayer "Layer.create(layerData)", editLayer "Layer.findByIdAndUpdate(id, layerData, {returnDocument: 'after'})", deleteLayer "Layer.deleteOne({_id: id})", getLayer "Layer.findById(id)"
 9.2. Добавляем контроллер getLayers с поиском по нескольким полям и пагинацией 
     const [layers, count] = await Promise.all([
@@ -178,7 +178,7 @@
 9.6. Добавляем эндпойнт "app.patch('/api/layers/:id', hasRole([Role.ADMIN]), async (req, res) => {...await editLayer(req.params.id, req.body)...})"
 9.7. Добавляем эндпойнт "app.delete('/api/layers/:id', hasRole([Role.ADMIN]), async (req, res) => {...await deleteLayer(req.params.id)...})"
 9.8. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
-10.0 Вынос эндпойнтов в routes в отдельные файлы
+10. Вынос эндпойнтов в routes в отдельные файлы
 10.1. Выносим эндпойнты в отдельные файлы в папке "./routes/" по принципу:
     auth — все, что связано с входом и регистрацией;
     layer — все, что связано со слоями;
@@ -192,3 +192,9 @@
 10.5. В файле сборки роутов импортируем роуты из одельных файлов "import { router as auth } from './auth';" и собираем в один роут "router.use('/', auth)..."
 10.6. В файле приложения импортируем файл сборки роутов "import { router } from './routes';" и добавляем юс "app.use('/api', router);"
 10.7. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+11. Фпрнтэнд. Основной компонент геопортала
+11.1. Накидываем основные элементы главной страницы: <Header /> <Content /> <Footer />
+11.2. Устанавливаем роутер "npm i react-router-dom" импортируем из него {BrowserRouter} и оборачиваем в него приложение
+11.3. Добавляем базовые роуты в приложение (страницы: Главная страница, Авторизация, Регистрация, Пользователи, Ошибка) "<Routes><Route path="/" element={<div>Главная страница</div>} />...</Routes>"
+11.4. Настраиваем расположение бызовых элементов страницы: шапка с кнопкой входа и линком из реакт-дом, футер и контент только обозначены текстом.
+11.5. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
