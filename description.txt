@@ -235,4 +235,15 @@
 12.10. Для чтения текущих значений в сторе используем useSelector из react-redux const userStoreData = useSelector(selectUser); export const selectUser = ({ user }: { user: IUser }) => user;
 12.11. Для сохранения данных о пользователе на время сеанса закидываем их в sessionStorage.setItem('userData', JSON.stringify(userServerData.user)), а в редюсере userReducer берем initialUserState из sessionStorage.getItem('userData')
 12.12. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+13. Регистрация
+13.1. Добавляем страницу Регистрации geo-portal-frontend\src\pages\reg\reg.tsx в схему валидации добавляем повтор пароля:
+    passcheck: yup
+        .string()
+        .required('Повторите пароль')
+        .oneOf([yup.ref('password')], 'Пароли не совпадают')
+13.2. Общий элемент с авторизацией выкинули в отдельный компонент geo-portal-frontend\src\components\auth-form-error\auth-form-error.tsx
+13.3. В проверку ошибки и в форму добавляем повтор пароля и убираем ссылку на регистрацию (полскольку за основу использована страница авторизаци).
+13.4. Добавляем страницу регистрации в список роутов
+13.5. В onSubmit меняем адрес на '/api/register'
+13.6. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
 

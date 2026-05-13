@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { PROJECT_COLORS, ROLE } from '../../constants/constants';
-import { Button, H2, Input } from '../../components';
+import { AuthFormError, Button, H2, Input } from '../../components';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUser } from '../../actions';
 import { request } from '../../utiles';
@@ -32,14 +32,6 @@ const authSchema = yup.object().shape({
         .max(100, 'Пароль не должен превышать 100 символов'),
 });
 
-const ErrorMessage = styled.div`
-    margin: 0 40px;
-    align-content: center;
-    text-align: center;
-    height: 80px;
-    color: red;
-`;
-
 const AuthContainer = ({ className }: { className?: string }) => {
     const [serverError, setServerError] = useState<string>();
     const userStoreData = useSelector(selectUser);
@@ -49,7 +41,7 @@ const AuthContainer = ({ className }: { className?: string }) => {
         handleSubmit,
         formState: { errors },
     } = useForm({
-        mode: 'onBlur',
+        mode: 'all',
         defaultValues: {
             login: '',
             password: '',
@@ -104,7 +96,7 @@ const AuthContainer = ({ className }: { className?: string }) => {
                     <Link to="/register"> Зарегистрируйтесь</Link>
                 </div>
             </form>
-            {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+            {errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
         </div>
     );
 };
