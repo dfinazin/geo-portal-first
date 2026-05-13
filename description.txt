@@ -198,3 +198,41 @@
 11.3. Добавляем базовые роуты в приложение (страницы: Главная страница, Авторизация, Регистрация, Пользователи, Ошибка) "<Routes><Route path="/" element={<div>Главная страница</div>} />...</Routes>"
 11.4. Настраиваем расположение бызовых элементов страницы: шапка с кнопкой входа и линком из реакт-дом, футер и контент только обозначены текстом.
 11.5. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+12. Авторизация
+12.1. Устанавливаем react-hook-form, yup, hookform/resolvers для создания форм с валидацией "npm i react-hook-form yup @hookform/resolvers"
+12.2. Добавляем страницу авторизации geo-portal-frontend\src\pages\auth\auth.tsx, на фронте сделал чуть более строгую валидацию логина, пароль идентичен бэку.
+    const authSchema = yup.object().shape({
+        login: yup
+            .string()
+            .required('Укажите логин')
+            .matches(
+                /^[A-Za-z\d@$!%*?&.]*$/,
+                'Логин может состоять из букв чисел и специальных символов (@$!%*?&.)',
+            )
+            .min(5, 'Логин должен содержать минимум 5 символов')
+    })
+12.3. Добавляем типовые (многоразовые) компоненты: button, input, h2, icon-MUI
+12.4. Верстаем страницу авторизации
+12.5. Устанавливаем менеджер состояний Redux и доп компоненты "npm i redux redux-thunk react-redux"
+12.6. Создаем stor (хранилище состояний):
+    import { createStore, combineReducers, applyMiddleware, compose } from 'redux';
+    import { thunk } from 'redux-thunk';
+    import { userReducer, usersReducer } from './reducers';
+    const reducer = combineReducers({user: userReducer,users: usersReducer,});
+    const composeEnhancers = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+    export const store = createStore(reducer, composeEnhancers(applyMiddleware(thunk)));
+12.7. Создаем userReducer (и прочие редусеры при необходимости):
+    const initialUserState = {};
+    export const userReducer = (state = initialUserState, action) => {
+        switch (action.type) {
+            default:
+                return state;
+                break;
+        }
+    };
+12.8. Создаем константу-список экшенов ее будем расширять и первый экшен setUser: export const setUser = (user) => ({type: ACTION_TYPE.SET_USER, payload: user,});
+12.9. В компонент авторизации импортируем useDispatch из react-redux создаем диспатч const dispatch = useDispatch() и передаем в диспач новое состояние dispatch(setUser(res.user))
+12.10. Для чтения текущих значений в сторе используем useSelector из react-redux const userStoreData = useSelector(selectUser); export const selectUser = ({ user }: { user: IUser }) => user;
+12.11. Для сохранения данных о пользователе на время сеанса закидываем их в sessionStorage.setItem('userData', JSON.stringify(userServerData.user)), а в редюсере userReducer берем initialUserState из sessionStorage.getItem('userData')
+12.12. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+

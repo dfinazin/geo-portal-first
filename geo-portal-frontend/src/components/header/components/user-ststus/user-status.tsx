@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+//import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { PROJECT_COLORS } from '../../../../constants/constants';
 import styled from 'styled-components';
@@ -8,13 +8,9 @@ const UserStatusContainer = ({
     children,
 }: {
     className?: string;
-    children?: string | ReactNode;
+    children?: ReactNode;
 }) => {
-    return (
-        <div className={className}>
-            <Link to="/login"> {children} </Link>
-        </div>
-    );
+    return <div className={className}>{children}</div>;
 };
 
 export const UserStatus = styled(UserStatusContainer)`

@@ -1,5 +1,5 @@
 import { PROJECT_COLORS } from '../constants/constants';
-import { IconMui } from './styled-icons';
+import { IconMui } from './icon-mui';
 
 export const BackendConnectedTest = () => {
     const testUserRegister = () => {

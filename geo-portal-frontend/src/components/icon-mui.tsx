@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { PROJECT_COLORS } from '../constants/constants';
+//import { PROJECT_COLORS } from '../constants/constants';
 
 interface IconProps {
     children: string;
@@ -15,13 +15,14 @@ interface IconProps {
 }
 
 const StyledIcons = styled.span<IconProps>`
-    color: ${(props) => props.color || PROJECT_COLORS.blue};
     font-family: ${(props) => props.fontFamily || 'MaterialIconsRound'};
     font-size: ${(props) => props.fontSize || '24px'};
+`;
+/*color: ${(props) => props.color || PROJECT_COLORS.blue};
     &:hover {
         color: ${(props) => props.hoverColor || PROJECT_COLORS.grey};
     }
-`;
+*/
 
 export const IconMui = ({
     children,
