@@ -53,11 +53,11 @@ export const getRoles = () => {
     return [
         {
             id: Role.ADMIN,
-            name: 'Admin',
+            name: 'Администратор',
         },
         {
             id: Role.USER,
-            name: 'User',
+            name: 'Пользователь',
         },
     ];
 };

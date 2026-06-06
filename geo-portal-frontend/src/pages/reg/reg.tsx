@@ -102,7 +102,9 @@ const AuthContainer = ({ className }: { className?: string }) => {
                     placeholder="Повтор пароля..."
                     {...register('passcheck')}
                 />
-                <Button type="submit">Авторизоваться</Button>
+                <Button type="submit" color={PROJECT_COLORS.black} opacity="1">
+                    Авторизоваться
+                </Button>
             </form>
             {errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
         </div>

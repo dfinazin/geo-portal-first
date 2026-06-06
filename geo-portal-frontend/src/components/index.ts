@@ -5,3 +5,5 @@ export { H2 } from './h2/h2';
 export { Header } from './header/header';
 export { IconMui } from './icon-mui';
 export { Input } from './input/input';
+export { Error } from './error/error';
+export { PrivateContent } from './private-content/private-content';

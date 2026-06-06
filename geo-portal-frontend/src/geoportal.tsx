@@ -3,7 +3,7 @@ import './fonts/font-mui.css';
 import styled from 'styled-components';
 // import { BackendConnectedTest } from './components';
 import { Header } from './components';
-import { Auth, Reg } from './pages';
+import { Auth, Reg, Users } from './pages';
 
 const AppPage = styled.div`
     display: flex;
@@ -32,7 +32,7 @@ export const Geoportal = () => {
                     <Route path="/" element={<div>Главная страница</div>} />
                     <Route path="/login" element={<Auth />} />
                     <Route path="/register" element={<Reg />} />
-                    <Route path="/users" element={<div>Пользователи</div>} />
+                    <Route path="/users" element={<Users />} />
                     <Route path="*" element={<div>Ошибка</div>} />
                 </Routes>
             </Content>

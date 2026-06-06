@@ -19,7 +19,16 @@ const HeaderContainer = ({ className }: { className?: string }) => {
 
     return (
         <header className={className}>
-            Шапка
+            <Link to="/users">
+                <Button
+                    width="36px"
+                    opacity="0.5"
+                    title="Войти"
+                    color={PROJECT_COLORS.blue}
+                >
+                    <IconMui>people</IconMui>
+                </Button>
+            </Link>
             <Link to="/login">
                 {userStoreData.roleId === ROLE.GUEST ? (
                     <Button

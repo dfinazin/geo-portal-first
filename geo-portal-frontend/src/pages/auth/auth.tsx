@@ -90,7 +90,9 @@ const AuthContainer = ({ className }: { className?: string }) => {
                     placeholder="Пароль..."
                     {...register('password')}
                 />
-                <Button type="submit">Авторизоваться</Button>
+                <Button type="submit" color={PROJECT_COLORS.black} opacity="1">
+                    Авторизоваться
+                </Button>
                 <div>
                     Еще нет аккаунта?
                     <Link to="/register"> Зарегистрируйтесь</Link>

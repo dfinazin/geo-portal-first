@@ -17,3 +17,8 @@ export interface IUser {
     roleId: number;
     createdAt?: string | null;
 }
+
+export interface IRole {
+    id: number;
+    name: string;
+}
