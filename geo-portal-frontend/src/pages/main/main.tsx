@@ -3,13 +3,15 @@ import { MapContent, SideBar } from './components';
 import styled from 'styled-components';
 
 const MainContainer = ({ className }: { className?: string }) => {
-    const [isSideBarOpen, setIsSideBarOpen] = useState(false);
+    const [isSideBarOpen, setIsSideBarOpen] = useState(true);
+
     return (
         <div className={className}>
             {isSideBarOpen && <SideBar></SideBar>}
-            <MapContent onToggleSideBar={() => setIsSideBarOpen(!isSideBarOpen)}>
-                {isSideBarOpen ? 'close' : 'menu'}
-            </MapContent>
+            <MapContent
+                onToggleSideBar={() => setIsSideBarOpen(!isSideBarOpen)}
+                isSideBarOpen={isSideBarOpen}
+            />
         </div>
     );
 };

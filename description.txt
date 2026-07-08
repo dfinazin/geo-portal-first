@@ -262,3 +262,20 @@
 15.5. Добавляем в Header z-index: 10; pointer-events: none; и  & > button,a,input {pointer-events: auto;} для отражения хидера поверх карты, но перекрытие для кликов только для кнопок ссылок и инпутов.
 15.6. Реализуем скрытие/показ sidebar через проброс состояния из main в MapContent и условный рендеринг sidebar
 15.7. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+16. Список слоев верстка
+16.1. Добавляем layers в глобальный стор (база) (пока смысла записи списка слоев в глобальный а не локальный стор не вижу, сделал для практики):
+    1. store.ts: const reducer = combineReducers({..., layers: layersReduser,});
+    2. layers-reduser.ts: 
+        const initialLayersState: ILayer[] = [{описание OSM}];
+        export const layersReduser = (state = initialLayersState, action: { type: string; payload?: ILayer[] },) => {
+            switch (action.type) { 
+                case 'SET_LAYERS': return action.payload || state; 
+                default: return state;
+        }};
+    3. action-type.ts: export const ACTION_TYPE = { ..., SET_LAYERS: 'SET_LAYERS',};
+    4. set-layers.ts: export const setLayers = (layers: ILayer[]) => ({ type: ACTION_TYPE.SET_LAYERS, payload: layers,});
+    5. select-layers.ts: export const selectLayers = ({ layers }: RootState) => layers;
+16.2. Добавляем загрузку с сервера слоев в глобальный стор через useEffect
+16.3. Добавляем верстку компонента слоя для sidebar и выводим через {layersStoreList.map((storeLayer) => (<LayersTableRow storeLayer={storeLayer} key={storeLayer.id}></LayersTableRow>))}
+16.4. Заливаем в новую ветку ГИТ наименование на основе оглавления (данного файла).
+

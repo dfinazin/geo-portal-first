@@ -17,6 +17,7 @@ interface IconProps {
 const StyledIcons = styled.span<IconProps>`
     font-family: ${(props) => props.fontFamily || 'MaterialIconsRound'};
     font-size: ${(props) => props.fontSize || '24px'};
+    line-height: 1;
 `;
 /*color: ${(props) => props.color || PROJECT_COLORS.blue};
     &:hover {

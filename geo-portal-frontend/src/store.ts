@@ -1,16 +1,18 @@
 import { createStore, combineReducers, applyMiddleware, compose } from 'redux';
 import { thunk } from 'redux-thunk';
-import { userReducer, usersReducer } from './reducers';
-import type { IUser } from './constants/constants';
+import { userReducer, usersReducer, layersReduser } from './reducers';
+import type { ILayer, IUser } from './constants/constants';
 
 interface RootState {
     user: IUser;
     users: ReturnType<typeof usersReducer>;
+    layers: ILayer[];
 }
 
 const reducer = combineReducers({
     user: userReducer,
     users: usersReducer,
+    layers: layersReduser,
 });
 
 interface Window {

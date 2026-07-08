@@ -28,7 +28,7 @@ const layerSchema = new mongoose.Schema(
         type: {
             type: String,
             required: true,
-            enum: ['OSM', 'WMS', 'GPX'],
+            enum: ['OSM', 'WMS', 'GPX', 'XYZ'],
         },
         color: {
             type: String,

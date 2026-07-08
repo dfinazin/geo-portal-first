@@ -6,17 +6,21 @@ import XYZ from 'ol/source/XYZ';
 import styled from 'styled-components';
 import { Button, IconMui } from '../../../../components';
 import { PROJECT_COLORS } from '../../../../constants/constants';
+import { useSelector } from 'react-redux';
+import { selectLayers } from '../../../../selectors';
+import { OSM } from 'ol/source';
 
 const MapContainer = ({
     className,
     onToggleSideBar,
-    children,
+    isSideBarOpen,
 }: {
     className?: string;
     onToggleSideBar: () => void;
-    children: string;
+    isSideBarOpen: boolean;
 }) => {
     const mapRef = useRef<HTMLDivElement>(null);
+    const layersStoreList = useSelector(selectLayers);
 
     useEffect(() => {
         if (!mapRef.current) return;
@@ -24,35 +28,49 @@ const MapContainer = ({
         const map = new Map({
             target: mapRef.current,
             controls: [],
-            layers: [
-                new TileLayer({
-                    source: new XYZ({
-                        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                    }),
-                }),
-            ],
             view: new View({
                 center: [11000000, 10000000],
                 zoom: 4,
             }),
         });
 
+        let testLayer;
+        if (layersStoreList[0]?.type) {
+            switch (layersStoreList[0].type) {
+                case 'XYZ':
+                    testLayer = new TileLayer({
+                        source: new XYZ({
+                            url: layersStoreList[0].url,
+                        }),
+                    });
+                    map.addLayer(testLayer);
+                    break;
+                case 'OSM':
+                    testLayer = new TileLayer({
+                        source: new OSM(),
+                    });
+                    map.addLayer(testLayer);
+                    break;
+                default:
+                    break;
+            }
+        }
         // Очистка при размонтировании компонента
         return () => {
             map.setTarget(undefined);
             map.dispose();
         };
-    }, []);
+    }, [layersStoreList]);
     return (
         <div className={className} ref={mapRef}>
             <Button
                 width="36px"
                 opacity="0.5"
-                title="Войти"
+                title={isSideBarOpen ? 'Закрыть' : 'Меню'}
                 color={PROJECT_COLORS.blue}
                 onClick={onToggleSideBar}
             >
-                <IconMui>{children}</IconMui>
+                <IconMui>{isSideBarOpen ? 'close' : 'menu'}</IconMui>
             </Button>
         </div>
     );

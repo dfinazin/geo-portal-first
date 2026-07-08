@@ -3,5 +3,5 @@ import { PROJECT_COLORS } from '../../constants/constants';
 
 export const H2 = styled.h2`
     margin: 16px 0;
-    color: ${PROJECT_COLORS.black};
+    color: ${(props) => (props.color ? props.color : PROJECT_COLORS.black)}$;
 `;

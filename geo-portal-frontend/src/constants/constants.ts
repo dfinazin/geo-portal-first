@@ -11,6 +11,13 @@ export const ROLE = {
     GUEST: 2,
 };
 
+export const LAYER_TYPE = {
+    OSM: 'OSM',
+    WMS: 'WMS',
+    GPX: 'GPX',
+    XYZ: 'XYZ',
+} as const;
+
 export interface IUser {
     id?: string | null;
     login?: string | null;
@@ -21,4 +28,15 @@ export interface IUser {
 export interface IRole {
     id: number;
     name: string;
+}
+
+export interface ILayer {
+    id: string;
+    title: string;
+    description?: string;
+    url?: string;
+    type: keyof typeof LAYER_TYPE;
+    color?: string;
+    createdAt?: string | null;
+    updatedAt?: string | null;
 }
